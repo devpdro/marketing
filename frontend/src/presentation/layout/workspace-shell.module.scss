@@ -1,0 +1,415 @@
+.frame {
+  --line: var(--ds-divider);
+  --content-gutter: clamp(25px, 3.6vw, 70px);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  height: calc(100dvh - 16px);
+  margin: 8px;
+  border: 1px solid var(--ds-border);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--ds-frame);
+  color: var(--ds-text);
+  font-family: var(--ds-font);
+  font-size: 13px;
+}
+.frame button {
+  font: inherit;
+  cursor: pointer;
+}
+.frame button:focus-visible,
+.frame a:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 4px;
+}
+.frame a {
+  color: inherit;
+  text-decoration: none;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: var(--ds-sidebar);
+}
+.brandRow {
+  display: flex;
+  align-items: center;
+  height: 67px;
+  padding: 0 23px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.brandRowEditing { border-bottom: 0; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.brandIcon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 31px;
+  border-radius: 9px;
+  background: linear-gradient(130deg, #b293fc, #7048d4);
+  color: white;
+  flex-shrink: 0;
+}
+.brandText > span {
+  color: #ac89f7;
+}
+.sidebarLogout {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ds-nav-text) !important;
+  text-align: left;
+  font-size: 14px !important;
+  font-weight: var(--ds-weight-body);
+}
+.sidebarLogout {
+  border-top: 1px solid var(--line);
+}
+.sidebarLogout:hover {
+  background: var(--ds-nav-hover);
+  color: var(--ds-text) !important;
+}
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 13px 0;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 18px;
+  background: transparent;
+  color: var(--ds-nav-text);
+  font-size: 14px;
+  font-weight: var(--ds-weight-body);
+}
+.nav a[aria-current] {
+  background: var(--ds-nav-selected);
+  color: var(--ds-text);
+}
+.nav a:not([aria-current]):hover {
+  background: var(--ds-nav-hover);
+  color: var(--ds-text);
+}
+.nav svg {
+  flex-shrink: 0;
+}
+.navSection {
+  display: grid;
+  min-width: 0;
+}
+.mainColumn {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  height: 67px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ds-frame);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.themeButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ds-divider);
+  border-radius: 50%;
+  background: var(--ds-panel-soft);
+  color: var(--ds-text);
+}
+.themeButton:hover {
+  background: var(--ds-nav-hover);
+}
+.themeButton:focus-visible {
+  outline-color: var(--ds-text);
+}
+.profile {
+  position: relative;
+}
+.profileButton {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: #aaa3b5;
+  padding: 0;
+}
+.profileButton > span {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 40px;
+  border: 1px solid #aa86ed33;
+  border-radius: 10px;
+  background: #3a2857;
+  color: #d8bfff;
+  font-size: 13px;
+}
+.profileMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 5;
+  width: min(288px, calc(100vw - 32px));
+  overflow: hidden;
+}
+.profileEmail {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 14px 15px 13px;
+  border-bottom: 1px solid var(--ds-divider);
+  color: var(--ds-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.profileMenu .profileOption,
+.profileMenu .profileLogout {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ds-text);
+  font-size: 14px;
+  font-weight: var(--ds-weight-body);
+  text-align: left;
+}
+.profileMenu .profileOption:hover {
+  background: var(--ds-glass-hover);
+}
+.profileMenu .profileLogout {
+  border-top: 1px solid var(--ds-divider);
+  color: var(--ds-error);
+}
+.profileMenu .profileLogout:hover {
+  background: #f1445b24;
+}
+.content {
+  max-width: 1560px;
+  margin: auto;
+  padding: 46px var(--content-gutter) 0;
+}
+.contentEditing { max-width: none; padding: 0; }
+.settingsPage {
+  width: 100%;
+}
+.settingsTitle {
+  margin: 0 0 28px;
+  color: var(--ds-text);
+  font-size: 30px;
+  font-weight: var(--ds-weight-body);
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+.settingsCard {
+  padding: 24px;
+  border: 1px solid var(--ds-border);
+  border-radius: 15px;
+  background: var(--ds-panel);
+}
+.settingsCardHeader {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+  margin-bottom: 22px;
+}
+.settingsCardHeader > svg {
+  flex-shrink: 0;
+}
+.settingsCard h2 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: var(--ds-weight-heading);
+}
+.settingsCardHeader h2 { margin: 0; }
+.settingsCardHeader p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+.settingsCard dl {
+  margin: 0;
+  padding-left: 0;
+}
+.settingsCard dl > div {
+  display: grid;
+  gap: 7px;
+  padding: 4px 0 16px;
+}
+.settingsCard dt {
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+.settingsCard dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ds-text);
+  font-size: 16px;
+  font-weight: var(--ds-weight-body);
+}
+.settingsLogout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-top: 2px;
+  padding: 7px 13px;
+  border: 1px solid #be202f;
+  border-radius: 8px;
+  background: #a9071e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: var(--ds-weight-body);
+}
+.settingsLogout:hover {
+  background: #bc1028;
+}
+.closeMobile,
+.menuButton,
+.scrim {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .frame {
+    --content-gutter: 25px;
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+  .brandRow {
+    padding-inline: 18px;
+  }
+  .content {
+    padding: 32px 25px 0;
+  }
+  .contentEditing { padding: 0; }
+}
+@media (max-width: 900px) {
+  .headerActions {
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .frame {
+    --content-gutter: 20px;
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100svh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .mainColumn {
+    overflow: visible;
+  }
+  .sidebar {
+    display: none;
+  }
+  .sidebar.mobileOpen {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: min(280px, 88vw);
+    height: 100svh;
+  }
+  .scrim {
+    position: fixed;
+    z-index: 35;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: #0009;
+  }
+  .closeMobile,
+  .menuButton {
+    display: grid;
+    place-items: center;
+    padding: 7px;
+    border: 0;
+    background: transparent;
+    color: #b8abc9;
+  }
+  .closeMobile {
+    margin-left: auto;
+  }
+  .menuButton {
+    margin-left: -7px;
+  }
+  .topbar {
+    position: static;
+    height: 62px;
+    padding-inline: 20px;
+  }
+  .breadcrumb {
+    gap: 8px;
+  }
+  .content {
+    padding: 28px 20px 0;
+  }
+  .contentEditing { padding: 0; }
+}
+:global([data-theme="light"]) .brandText > span {
+  color: var(--ds-accent-ink);
+}
+:global([data-theme="light"]) .profileButton > span {
+  background: #7049ae;
+  border-color: #7049ae;
+  color: #fff;
+}
+:global([data-theme="light"]) .menuButton,
+:global([data-theme="light"]) .closeMobile {
+  color: var(--ds-text);
+}

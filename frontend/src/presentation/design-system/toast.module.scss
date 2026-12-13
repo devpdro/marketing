@@ -1,0 +1,42 @@
+.toast {
+  position: fixed;
+  z-index: 1100;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  padding: 14px 14px 14px 15px;
+  border: 1px solid;
+  border-radius: var(--ds-radius-md);
+  box-shadow: 0 12px 36px #0005;
+  color: var(--ds-text);
+  animation: toastEnter 180ms ease-out;
+}
+.toast > svg { flex: none; margin-top: 1px; }
+.toast p { flex: 1; margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.toast button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -3px -3px -3px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-muted);
+  cursor: pointer;
+}
+.toast button:hover { background: var(--ds-glass-hover); color: var(--ds-text); }
+.toast button:focus-visible { outline: 2px solid var(--ds-focus-border); }
+.success { border-color: color-mix(in srgb, var(--ds-success) 42%, transparent); background: color-mix(in srgb, var(--ds-success) 12%, var(--ds-panel)); }
+.success > svg { color: var(--ds-success); }
+.error { border-color: color-mix(in srgb, var(--ds-error) 42%, transparent); background: color-mix(in srgb, var(--ds-error) 12%, var(--ds-panel)); }
+.error > svg { color: var(--ds-error); }
+@keyframes toastEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) { .toast { right: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

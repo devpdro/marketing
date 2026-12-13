@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "../presentation/design-system/tokens.css";
+
+:root {
+  --background: var(--ds-bg);
+  --foreground: var(--ds-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-satoshi);
+  --font-mono: ui-monospace, monospace;
+}
+
+/* A mesma rolagem em páginas, menus e diálogos. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-scrollbar-thumb) var(--ds-scrollbar-track);
+}
+*::-webkit-scrollbar {
+  width: var(--ds-scrollbar-size);
+  height: var(--ds-scrollbar-size);
+}
+*::-webkit-scrollbar-track {
+  background: var(--ds-scrollbar-track);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ds-scrollbar-thumb);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--ds-font);
+  font-weight: var(--ds-weight-body);
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 701px) {
+  html:has([data-client-scroll-container]),
+  body:has([data-client-scroll-container]) {
+    overflow: hidden;
+  }
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-weight: inherit;
+}
